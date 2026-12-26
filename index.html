@@ -2,178 +2,318 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172554">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Work Time">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>My Work Time</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial,sans-serif}
-header{background:#172554;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:24px}
-header p{margin:6px 0 0;color:#cbd5e1}
-main{padding:15px;max-width:650px;margin:auto}
-.card{background:white;border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #0000000c}
-h2{font-size:17px;margin:0 0 14px}
-select,input,button{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:16px;margin:5px 0}
-button{border:0;background:#1d4ed8;color:white;font-weight:bold}
+header{background:#172554;color:white;padding:24px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}
+header p{color:#cbd5e1;margin-bottom:0}
+main{max-width:700px;margin:auto;padding:14px}
+.card{background:white;padding:17px;border-radius:16px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
+h2{font-size:18px;margin:0 0 14px}
+button,input,select{width:100%;padding:13px;margin:5px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+button{background:#1d4ed8;color:white;border:0;font-weight:bold}
 button:disabled{background:#94a3b8}
-.green{background:#15803d}
-.red{background:#dc2626}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#eff6ff;padding:13px;border-radius:12px}
-.stat b{font-size:20px;display:block;margin-top:5px}
-.small{color:#64748b;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
-.day{display:inline-block;padding:8px;border-radius:8px;background:#f1f5f9;margin:3px;text-align:center;min-width:36px}
-.work{background:#bbf7d0}
-footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+.green{background:#15803d}.red{background:#dc2626}.gray{background:#475569}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:#eff6ff;padding:12px;border-radius:12px;font-size:13px}
+.stat b{display:block;font-size:19px;margin-top:6px}
+.small{font-size:12px;color:#64748b;line-height:1.6}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:11px 4px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:9px 5px;border-bottom:1px solid #e2e8f0;text-align:left}
+.tablewrap{overflow-x:auto}
+.day{display:inline-flex;align-items:center;justify-content:center;width:13%;height:43px;margin:1%;border-radius:9px;background:#f1f5f9;font-size:13px;position:relative}
+.day.work{background:#bbf7d0}
+.day.holiday{background:#fee2e2}
+.day.selected{outline:2px solid #2563eb}
+.dot{position:absolute;bottom:3px;color:#15803d;font-size:12px}
+.hidden{display:none}
+label{font-size:13px;color:#475569}
 </style>
 </head>
 <body>
 <header>
 <h1>⏱ My Work Time</h1>
 <p>ระบบบันทึกเวลาทำงานและคำนวณเงินเดือน</p>
+<div id="clock" style="margin-top:12px;font-size:14px"></div>
 </header>
 <main>
-<section class="card">
-<h2>📅 วันที่และเวลาปัจจุบัน</h2>
-<div id="now"></div>
-<p class="small">เลือกกะให้ตรงกับตารางทำงานในแต่ละวัน</p>
+<div class="tabs">
+<button onclick="showTab('work')">ลงเวลา</button>
+<button onclick="showTab('calendar')">ปฏิทิน</button>
+<button onclick="showTab('salary')">เงินเดือน</button>
+</div>
+<section id="work">
+<div class="card">
+<h2>🕒 ลงเวลาเข้า–ออกงาน</h2>
+<label>เลือกกะทำงาน</label>
 <select id="shift">
 <option value="07:00|19:00">กะเช้า 07:00–19:00</option>
 <option value="08:00|20:00">กะเช้า 08:00–20:00</option>
 <option value="19:00|07:00">กะดึก 19:00–07:00</option>
 <option value="20:00|08:00">กะดึก 20:00–08:00</option>
 </select>
-<button class="green" onclick="clockIn()">เข้างาน</button>
-<button class="red" onclick="clockOut()">ออกงาน</button>
-<div id="status" class="small"></div>
-</section>
-<section class="card">
-<h2>💰 ตั้งค่าค่าแรง</h2>
-<label>ค่าแรงต่อชั่วโมง (วอน)</label>
-<input id="wage" type="number" value="10320">
-<p class="small">ค่าเริ่มต้นค่าแรงขั้นต่ำปี 2026</p>
-<button onclick="saveSettings()">บันทึกค่าแรง</button>
-</section>
-<section class="card">
-<h2>📊 สรุปรายได้</h2>
-<div class="grid">
-<div class="stat">วันทำงาน<b id="days">0</b></div>
-<div class="stat">ชั่วโมงทำงาน<b id="hours">0</b></div>
-<div class="stat">รายได้รวม<b id="income">₩0</b></div>
-<div class="stat">ค่ากลางคืนโดยประมาณ<b id="night">₩0</b></div>
+<label>วันที่เริ่มกะ</label>
+<input type="date" id="workdate">
+<label><input type="checkbox" id="holiday" style="width:auto"> วันนี้เป็นวันหยุดที่มีสิทธิได้รับค่าทำงานวันหยุด</label>
+<button class="green" id="inbtn" onclick="clockIn()">เข้างาน</button>
+<button class="red" id="outbtn" onclick="clockOut()">ออกงาน</button>
+<p id="status" class="small">ยังไม่ได้เข้างาน</p>
+<p class="small">บันทึกเวลาเป็นเวลาตามตารางกะ ไม่ใช้เวลาที่กดปุ่ม</p>
 </div>
-</section>
-<section class="card">
-<h2>🗓 ปฏิทินการทำงาน</h2>
-<div id="calendar"></div>
-</section>
-<section class="card">
+<div class="card">
+<h2>⚙️ ตั้งค่าการทำงาน</h2>
+<label>ค่าแรงพื้นฐานต่อชั่วโมง (วอน)</label>
+<input type="number" id="wage" value="10320">
+<label>เวลาพักต่อกะ (ชั่วโมง)</label>
+<input type="number" id="breaktime" value="1" step="0.25">
+<button onclick="saveSettings()">บันทึกการตั้งค่า</button>
+<p class="small">ค่าเริ่มต้นค่าแรง ₩10,320 ต่อชั่วโมง ตามฐานปี 2026 ที่กำหนดไว้</p>
+</div>
+<div class="card">
 <h2>📋 ประวัติการทำงาน</h2>
-<div style="overflow-x:auto">
+<div class="tablewrap">
 <table>
-<thead><tr><th>วันที่</th><th>กะ</th><th>เข้า</th><th>ออก</th><th>ชั่วโมง</th><th>รายได้</th></tr></thead>
+<thead><tr><th>วันที่</th><th>กะ</th><th>ชม.</th><th>รายได้</th><th></th></tr></thead>
 <tbody id="history"></tbody>
 </table>
 </div>
-<button onclick="exportCSV()">ดาวน์โหลด CSV</button>
+<button class="gray" onclick="exportCSV()">ดาวน์โหลดประวัติ CSV</button>
+</div>
 </section>
-<section class="card">
-<h2>🇰🇷 อัตราคำนวณค่าทำงาน</h2>
-<p>• OT: เพิ่ม 50% สำหรับชั่วโมงล่วงเวลาที่เข้าเกณฑ์</p>
-<p>• กลางคืน 22:00–06:00: เพิ่ม 50%</p>
-<p>• วันหยุด 8 ชั่วโมงแรก: 1.5 เท่า</p>
-<p>• วันหยุดเกิน 8 ชั่วโมง: 2 เท่า</p>
-<p class="small">การคำนวณจริงขึ้นกับขนาดสถานประกอบการ สัญญาจ้าง วันหยุด และเวลาพัก ระบบนี้ยังไม่ใช่เครื่องคำนวณเงินเดือนตามกฎหมายฉบับสมบูรณ์</p>
+<section id="calendar" class="hidden">
+<div class="card">
+<h2>🗓 ปฏิทินการทำงาน</h2>
+<div class="grid">
+<button onclick="changeMonth(-1)">เดือนก่อน</button>
+<button onclick="changeMonth(1)">เดือนถัดไป</button>
+</div>
+<h3 id="monthtitle" style="text-align:center"></h3>
+<div id="cal"></div>
+<p class="small">🟢 วันที่มีประวัติทำงาน | 🔴 วันที่กำหนดเป็นวันหยุด</p>
+<div id="daydetail" class="small"></div>
+</div>
+<div class="card">
+<h2>🇰🇷 วันหยุดเกาหลี</h2>
+<p class="small">ระบบยังไม่ได้โหลดปฏิทินวันหยุดราชการเกาหลีแบบอัตโนมัติ กรุณาตรวจสอบวันหยุดพิเศษและวันหยุดทดแทนของแต่ละปี และเลือกวันหยุดในวันที่ลงงานด้วยตนเอง</p>
+</div>
 </section>
+<section id="salary" class="hidden">
+<div class="card">
+<h2>💰 สรุปเงินเดือน</h2>
+<label>เลือกเดือน</label>
+<input type="month" id="month" onchange="render()">
+<div class="grid">
+<div class="stat">วันทำงาน<b id="sdays">0</b></div>
+<div class="stat">ชั่วโมงสุทธิ<b id="shours">0</b></div>
+<div class="stat">รายได้รวม<b id="gross">₩0</b></div>
+<div class="stat">เงินสุทธิประมาณ<b id="net">₩0</b></div>
+</div>
+<h3>รายละเอียดรายได้</h3>
+<div id="incomeDetail" class="small"></div>
+<h3>รายการหักโดยประมาณ</h3>
+<div id="deductions" class="small"></div>
+<p class="small">ยอดหักเป็นเพียงค่าประมาณ ไม่ใช่ยอดหักจริงจากนายจ้าง</p>
+</div>
+</section>
+<div class="card">
+<h2>☁️ Google Sheets</h2>
+<label>Apps Script Web App URL</label>
+<input id="sheeturl" placeholder="วาง URL ที่ลงท้ายด้วย /exec">
+<button onclick="saveSheet()">บันทึก URL</button>
+<button class="green" onclick="syncSheets()">ส่งประวัติไป Google Sheets</button>
+<p id="sheetstatus" class="small">ยังไม่ได้ตั้งค่าการเชื่อมต่อ</p>
+</div>
+<div class="card">
+<h2>📦 สำรองข้อมูล</h2>
+<button class="gray" onclick="backup()">ส่งออกข้อมูลสำรอง JSON</button>
+<label>นำเข้าข้อมูลสำรอง</label>
+<input type="file" id="restorefile" accept=".json">
+<button onclick="restore()">นำเข้าข้อมูล</button>
+</div>
+<footer class="small" style="text-align:center;padding:15px">
+My Work Time · Personal Attendance
+</footer>
 </main>
-<footer>My Work Time · Personal Attendance App</footer>
 <script>
 const $=id=>document.getElementById(id);
-let records=JSON.parse(localStorage.getItem('mwt_records')||'[]');
-let settings=JSON.parse(localStorage.getItem('mwt_settings')||'{"wage":10320}');
-let active=JSON.parse(localStorage.getItem('mwt_active')||'null');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let records=get('mwt_records',[]);
+let active=get('mwt_active',null);
+let settings=get('mwt_settings',{wage:10320,breaktime:1});
+let sheeturl=localStorage.getItem('mwt_sheeturl')||'';
+let viewDate=new Date();
 $('wage').value=settings.wage;
+$('breaktime').value=settings.breaktime;
+$('sheeturl').value=sheeturl;
+$('workdate').value=localDate(new Date());
+$('month').value=localDate(new Date()).slice(0,7);
+function localDate(d){
+return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
 function save(){
- localStorage.setItem('mwt_records',JSON.stringify(records));
- localStorage.setItem('mwt_active',JSON.stringify(active));
-}
-function saveSettings(){
- settings.wage=Math.max(0,Number($('wage').value)||0);
- localStorage.setItem('mwt_settings',JSON.stringify(settings));
- render();alert('บันทึกค่าแรงแล้ว');
-}
-function clockIn(){
- if(active){alert('คุณเข้างานอยู่แล้ว');return}
- let [start,end]=$('shift').value.split('|');
- active={date:new Date().toLocaleDateString('en-CA'),start,end};
- save();render();alert('บันทึกเวลาเข้างานแล้ว');
-}
-function clockOut(){
- if(!active){alert('กรุณากดเข้างานก่อน');return}
- let r={...active,outDate:new Date().toLocaleDateString('en-CA')};
- let start=new Date(r.date+'T'+r.start+':00');
- let end=new Date(r.date+'T'+r.end+':00');
- if(end<=start)end.setDate(end.getDate()+1);
- let total=(end-start)/3600000;
- let night=overlap(start,end,22,6);
- let breakHours=1;
- let work=Math.max(0,total-breakHours);
- let nightWork=Math.max(0,night-1);
- let wage=settings.wage;
- r.hours=work;
- r.nightHours=nightWork;
- r.income=work*wage+nightWork*wage*.5;
- records.push(r);active=null;save();render();
- alert('บันทึกออกงานเรียบร้อย');
-}
-function overlap(s,e,from,to){
- let sum=0;
- for(let d=new Date(s);d<e;d.setDate(d.getDate()+1)){
- let a=new Date(d);a.setHours(from,0,0,0);
- let b=new Date(d);b.setHours(to,0,0,0);
- if(to<=from)b.setDate(b.getDate()+1);
- sum+=Math.max(0,Math.min(e,b)-Math.max(s,a))/3600000;
- }
- return sum;
-}
-function render(){
- $('status').textContent=active?'กำลังทำงาน: '+active.start+'–'+active.end:'ยังไม่ได้เข้างาน';
- $('history').innerHTML=records.slice().reverse().map(r=>`<tr><td>${r.date}</td><td>${r.start}–${r.end}</td><td>${r.start}</td><td>${r.end}</td><td>${r.hours}</td><td>${money(r.income)}</td></tr>`).join('');
- let hrs=records.reduce((a,r)=>a+r.hours,0);
- let inc=records.reduce((a,r)=>a+r.income,0);
- let night=records.reduce((a,r)=>a+r.nightHours*settings.wage*.5,0);
- $('days').textContent=records.length;
- $('hours').textContent=hrs.toFixed(2);
- $('income').textContent=money(inc);
- $('night').textContent=money(night);
- calendar();
+localStorage.setItem('mwt_records',JSON.stringify(records));
+localStorage.setItem('mwt_active',JSON.stringify(active));
 }
 function money(n){return '₩'+Math.round(n).toLocaleString('ko-KR')}
+function showTab(t){
+['work','calendar','salary'].forEach(x=>$(x).classList.toggle('hidden',x!==t));
+if(t==='calendar')calendar();
+if(t==='salary')render();
+}
+function saveSettings(){
+settings={wage:Math.max(0,Number($('wage').value)||0),breaktime:Math.max(0,Number($('breaktime').value)||0)};
+localStorage.setItem('mwt_settings',JSON.stringify(settings));
+render();alert('บันทึกการตั้งค่าแล้ว');
+}
+function clockIn(){
+if(active)return alert('มีรายการเข้างานค้างอยู่');
+let [start,end]=$('shift').value.split('|');
+active={date:$('workdate').value,start,end,holiday:$('holiday').checked};
+save();render();alert('บันทึกเวลาเข้างานแล้ว');
+}
+function clockOut(){
+if(!active)return alert('กรุณากดเข้างานก่อน');
+let r={...active};
+let s=new Date(r.date+'T'+r.start+':00');
+let e=new Date(r.date+'T'+r.end+':00');
+if(e<=s)e.setDate(e.getDate()+1);
+let total=(e-s)/3600000;
+let pause=settings.breaktime;
+let hours=Math.max(0,total-pause);
+let night=nightHours(s,e);
+let nightWork=Math.max(0,night-pause);
+let regular=Math.min(8,hours);
+let ot=Math.max(0,hours-8);
+let wage=settings.wage;
+let holidayHours=r.holiday?hours:0;
+let normalPay=regular*wage;
+let otExtra=ot*wage*.5;
+let nightExtra=nightWork*wage*.5;
+let holidayExtra=holidayHours*wage*.5;
+r.hours=hours;
+r.nightHours=nightWork;
+r.otHours=ot;
+r.normalPay=normalPay;
+r.otExtra=otExtra;
+r.nightExtra=nightExtra;
+r.holidayExtra=holidayExtra;
+r.income=normalPay+ot*wage+nightExtra+holidayExtra;
+records.push(r);active=null;save();render();
+alert('บันทึกออกงานเรียบร้อย');
+}
+function nightHours(s,e){
+let sum=0;
+for(let d=new Date(s);d<e;d.setDate(d.getDate()+1)){
+let a=new Date(d);a.setHours(22,0,0,0);
+let b=new Date(d);b.setDate(b.getDate()+1);b.setHours(6,0,0,0);
+sum+=Math.max(0,Math.min(e,b)-Math.max(s,a))/3600000;
+}
+return sum;
+}
+function delRecord(i){
+if(!confirm('ต้องการลบรายการนี้หรือไม่?'))return;
+records.splice(i,1);save();render();
+}
+function render(){
+$('status').textContent=active?'กำลังทำงาน '+active.date+' | '+active.start+'–'+active.end:'ยังไม่ได้เข้างาน';
+$('inbtn').disabled=!!active;$('outbtn').disabled=!active;
+$('history').innerHTML=records.slice().reverse().map((r,i)=>`<tr>
+<td>${r.date}</td><td>${r.start}–${r.end}</td><td>${r.hours.toFixed(2)}</td><td>${money(r.income)}</td>
+<td><button class="red" onclick="delRecord(${records.length-1-i})">ลบ</button></td></tr>`).join('');
+let month=$('month').value;
+let list=records.filter(r=>r.date.startsWith(month));
+let hours=list.reduce((a,r)=>a+r.hours,0);
+let gross=list.reduce((a,r)=>a+r.income,0);
+let normal=list.reduce((a,r)=>a+r.normalPay,0);
+let ot=list.reduce((a,r)=>a+r.otExtra,0);
+let night=list.reduce((a,r)=>a+r.nightExtra,0);
+let holiday=list.reduce((a,r)=>a+r.holidayExtra,0);
+let wage=settings.wage;
+let deductions=gross*(.0475+.03595+.004724+.009);
+$('sdays').textContent=list.length;
+$('shours').textContent=hours.toFixed(2);
+$('gross').textContent=money(gross);
+$('net').textContent=money(gross-deductions);
+$('incomeDetail').innerHTML=
+`ค่าจ้างพื้นฐาน: ${money(normal)}<br>ส่วนเพิ่ม OT: ${money(ot)}<br>ส่วนเพิ่มกลางคืน: ${money(night)}<br>ส่วนเพิ่มวันหยุด: ${money(holiday)}<br><b>รายได้รวม: ${money(gross)}</b>`;
+$('deductions').innerHTML=
+`National Pension (4.75%): ${money(gross*.0475)}<br>Health Insurance (3.595%): ${money(gross*.03595)}<br>Long-term Care (0.4724%): ${money(gross*.004724)}<br>Employment Insurance (0.9%): ${money(gross*.009)}<br>รวมประมาณ: ${money(deductions)}<br>ภาษีเงินได้และ 지방소득세: ยังไม่รวม`;
+}
 function calendar(){
- let y=new Date().getFullYear(),m=new Date().getMonth();
- let first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
- let s='<div style="text-align:center;font-weight:bold;margin-bottom:8px">'+(m+1)+' / '+y+'</div>';
- ['อา','จ','อ','พ','พฤ','ศ','ส'].forEach(d=>s+=`<span class="day">${d}</span>`);
- for(let i=0;i<first;i++)s+='<span class="day"> </span>';
- for(let d=1;d<=last;d++){
- let key=new Date(y,m,d).toLocaleDateString('en-CA');
- let found=records.some(r=>r.date===key);
- s+=`<span class="day ${found?'work':''}">${d}${found?' •':''}</span>`;
- }
- $('calendar').innerHTML=s;
+let y=viewDate.getFullYear(),m=viewDate.getMonth();
+$('monthtitle').textContent=(m+1)+' / '+y;
+let first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+let html=['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<span class="day">${x}</span>`).join('');
+for(let i=0;i<first;i++)html+='<span class="day"></span>';
+for(let d=1;d<=last;d++){
+let key=localDate(new Date(y,m,d));
+let r=records.filter(x=>x.date===key);
+html+=`<span class="day ${r.length?'work':''} ${r.some(x=>x.holiday)?'holiday':''}" onclick="dayInfo('${key}')">${d}${r.length?'<b class="dot">•</b>':''}</span>`;
 }
+$('cal').innerHTML=html;
+}
+function dayInfo(key){
+let list=records.filter(r=>r.date===key);
+$('daydetail').innerHTML='<b>'+key+'</b><br>'+ (list.length?list.map(r=>`${r.start}–${r.end} | ${r.hours} ชม. | ${money(r.income)} ${r.holiday?'(วันหยุด)':''}`).join('<br>'):'ไม่มีประวัติทำงาน');
+}
+function changeMonth(n){viewDate.setMonth(viewDate.getMonth()+n);calendar()}
 function exportCSV(){
- let rows=[['วันที่','เริ่ม','สิ้นสุด','ชั่วโมง','รายได้'],...records.map(r=>[r.date,r.start,r.end,r.hours,r.income])];
- let csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='my-work-time.csv';a.click();
+let rows=[['วันที่','เริ่ม','สิ้นสุด','ชั่วโมง','OT','กลางคืน','วันหยุด','รายได้'],
+...records.map(r=>[r.date,r.start,r.end,r.hours,r.otHours,r.nightHours,r.holiday,r.income])];
+let csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');
+download(csv,'my-work-time.csv','text/csv;charset=utf-8');
 }
-function tick(){
- $('now').textContent=new Date().toLocaleString('ko-KR');
+function download(data,name,type){
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([data],{type}));
+a.download=name;a.click();URL.revokeObjectURL(a.href);
 }
+function backup(){
+download(JSON.stringify({records,settings},null,2),'my-work-time-backup.json','application/json');
+}
+function restore(){
+let f=$('restorefile').files[0];if(!f)return alert('เลือกไฟล์ก่อน');
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let d=JSON.parse(reader.result);
+if(!Array.isArray(d.records))throw Error();
+records=d.records;settings=d.settings||settings;save();
+localStorage.setItem('mwt_settings',JSON.stringify(settings));
+$('wage').value=settings.wage;$('breaktime').value=settings.breaktime;
+render();alert('นำเข้าข้อมูลสำเร็จ');
+}catch{alert('ไฟล์ไม่ถูกต้อง')}
+};
+reader.readAsText(f);
+}
+function saveSheet(){
+sheeturl=$('sheeturl').value.trim();
+localStorage.setItem('mwt_sheeturl',sheeturl);
+$('sheetstatus').textContent=sheeturl?'บันทึก URL แล้ว':'ยังไม่ได้ตั้งค่า URL';
+}
+async function syncSheets(){
+if(!sheeturl)return alert('กรุณาใส่ Apps Script URL ก่อน');
+try{
+await fetch(sheeturl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(records)});
+$('sheetstatus').textContent='ส่งคำขอแล้ว กรุณาตรวจสอบ Google Sheets';
+}catch(e){$('sheetstatus').textContent='ส่งไม่สำเร็จ กรุณาตรวจสอบ URL และการตั้งค่า Apps Script'}
+}
+function tick(){$('clock').textContent=new Date().toLocaleString('ko-KR')}
 tick();setInterval(tick,1000);render();
+if('serviceWorker' in navigator){
+window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+}
 </script>
 </body>
 </html>
