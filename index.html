@@ -5,129 +5,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172554">
 <title>My Work Time</title>
-
 <style>
-:root{
- --navy:#172554;
- --blue:#1765e8;
- --bg:#eef3fb;
- --green:#159957;
- --red:#e52d35;
- --text:#172033;
- --border:#d8e1f0;
-}
+:root{--navy:#172554;--blue:#1765e8;--bg:#eef3fb;--green:#159957;--red:#e52d35;--text:#172033;--border:#d8e1f0}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
-}
-header{
- background:linear-gradient(135deg,#10234e,#1d3d78);
- color:white;padding:25px 18px;
- border-radius:0 0 25px 25px
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#10234e,#1d3d78);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
 .header-title{font-size:27px;font-weight:800}
 header p{margin:5px 0 0;color:#dce7ff;font-size:13px}
-nav{
- display:flex;gap:7px;padding:12px;
- position:sticky;top:0;z-index:5;background:var(--bg)
-}
-nav button{
- flex:1;border:0;padding:12px 5px;
- border-radius:12px;background:#cbd5e1;font-weight:700
-}
+nav{display:flex;gap:7px;padding:12px;position:sticky;top:0;z-index:5;background:var(--bg)}
+nav button{flex:1;border:0;padding:12px 5px;border-radius:12px;background:#cbd5e1;font-weight:700}
 nav button.active{background:var(--blue);color:white}
 main{padding:0 12px 35px;max-width:720px;margin:auto}
-.card{
- background:white;border:1px solid var(--border);
- border-radius:19px;padding:17px;margin-bottom:13px;
- box-shadow:0 3px 9px #1e3a8a12
-}
+.card{background:white;border:1px solid var(--border);border-radius:19px;padding:17px;margin-bottom:13px;box-shadow:0 3px 9px #1e3a8a12}
 h2{font-size:20px;margin:0 0 16px}
 h3{font-size:16px;margin:0 0 12px}
 label{display:block;font-size:14px;font-weight:650;margin:12px 0 6px}
-input,select{
- width:100%;min-height:44px;border:1px solid #cbd5e1;
- border-radius:11px;padding:10px 12px;font-size:16px;
- background:white;color:var(--text)
-}
+input,select{width:100%;min-height:44px;border:1px solid #cbd5e1;border-radius:11px;padding:10px 12px;font-size:16px;background:white;color:var(--text)}
 input[type=checkbox]{width:20px;min-height:20px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{cursor:pointer;font-family:inherit}
-.action{
- width:100%;border:0;border-radius:12px;padding:14px;
- font-size:16px;font-weight:750;color:white;margin-top:12px
-}
-.green{background:var(--green)}
-.red{background:var(--red)}
-.blue{background:var(--blue)}
-.gray{background:#64748b}
-.small-btn{
- border:0;border-radius:9px;padding:8px 11px;
- color:white;background:var(--blue);font-size:13px
-}
+.action{width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:750;color:white;margin-top:12px}
+.green{background:var(--green)}.red{background:var(--red)}.blue{background:var(--blue)}.gray{background:#64748b}
+.small-btn{border:0;border-radius:9px;padding:8px 11px;color:white;background:var(--blue);font-size:13px}
 .danger{background:var(--red)}
-.status{
- background:#dcfce7;color:#166534;border-radius:10px;
- padding:11px;margin-top:12px;text-align:center;font-weight:650
-}
+.status{background:#dcfce7;color:#166534;border-radius:10px;padding:11px;margin-top:12px;text-align:center;font-weight:650}
 .muted{color:#64748b;font-size:13px;line-height:1.6}
 .hidden{display:none!important}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{
- background:#eaf2ff;border-radius:12px;
- padding:13px 8px;text-align:center;font-size:13px
-}
-.stat strong{
- display:block;font-size:19px;color:var(--navy);margin-top:5px
-}
+.stat{background:#eaf2ff;border-radius:12px;padding:13px 8px;text-align:center;font-size:13px}
+.stat strong{display:block;font-size:19px;color:var(--navy);margin-top:5px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{
- padding:10px 5px;border-bottom:1px solid var(--border);
- text-align:left
-}
+th,td{padding:10px 5px;border-bottom:1px solid var(--border);text-align:left}
 th{color:#64748b}
-.day-grid{
- display:grid;grid-template-columns:repeat(7,1fr);
- gap:5px;text-align:center
-}
-.day{
- padding:10px 1px;border-radius:8px;background:#f1f5f9;
- font-size:13px;min-height:38px;border:0
-}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{padding:10px 1px;border-radius:8px;background:#f1f5f9;font-size:13px;min-height:38px;border:0}
 .day.work{background:#dbeafe;color:#1d4ed8;font-weight:800}
 .day.holiday{background:#fee2e2;color:#b91c1c}
 .day.today{outline:2px solid var(--blue)}
-.calendar-head{
- display:flex;align-items:center;
- justify-content:space-between;margin-bottom:12px
-}
-.calendar-head button{
- border:0;background:#e2e8f0;border-radius:8px;
- padding:8px 13px;font-size:18px
-}
-.checkrow{
- display:flex;align-items:center;gap:9px;
- margin:10px 0;font-size:14px
-}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calendar-head button{border:0;background:#e2e8f0;border-radius:8px;padding:8px 13px;font-size:18px}
+.checkrow{display:flex;align-items:center;gap:9px;margin:10px 0;font-size:14px}
 .checkrow input{width:19px;min-height:19px}
-.moneyrow{
- display:flex;justify-content:space-between;gap:8px;
- padding:10px 0;border-bottom:1px solid var(--border);
- font-size:14px
-}
-.moneyrow.total{
- font-size:17px;font-weight:800;color:var(--navy)
-}
-@media(max-width:380px){
- .row{gap:7px}
- .card{padding:13px}
- .header-title{font-size:23px}
-}
+.moneyrow{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.moneyrow.total{font-size:17px;font-weight:800;color:var(--navy)}
+@media(max-width:380px){.row{gap:7px}.card{padding:13px}.header-title{font-size:23px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -143,504 +67,332 @@ th{color:#64748b}
 
 <main>
 
-<!-- ลงเวลา -->
 <section id="attendance">
-
 <div class="card">
- <h2>▣ ลงเวลาเข้า–ออกงาน</h2>
+<h2>▣ ลงเวลาเข้า–ออกงาน</h2>
+<label>เลือกรูปแบบกะทำงาน</label>
+<select id="shift">
+<option value="07:00|19:00">กะเช้า 07:00–19:00</option>
+<option value="08:00|20:00">กะเช้า 08:00–20:00</option>
+<option value="19:00|07:00">กะดึก 19:00–07:00</option>
+<option value="20:00|08:00">กะดึก 20:00–08:00</option>
+<option value="custom">กำหนดเวลาเอง</option>
+</select>
 
- <label>เลือกรูปแบบกะทำงาน</label>
- <select id="shift">
-  <option value="07:00|19:00">กะเช้า 07:00–19:00</option>
-  <option value="08:00|20:00">กะเช้า 08:00–20:00</option>
-  <option value="19:00|07:00">กะดึก 19:00–07:00</option>
-  <option value="20:00|08:00">กะดึก 20:00–08:00</option>
-  <option value="custom">กำหนดเวลาเอง</option>
- </select>
+<div id="customTime" class="hidden">
+<div class="row">
+<div><label>เวลาเข้างาน</label><input type="time" id="customStart" value="09:00"></div>
+<div><label>เวลาออกงาน</label><input type="time" id="customEnd" value="18:00"></div>
+</div>
+</div>
 
- <div id="customTime" class="hidden">
-  <div class="row">
-   <div>
-    <label>เวลาเข้างาน</label>
-    <input type="time" id="customStart" value="09:00">
-   </div>
-   <div>
-    <label>เวลาออกงาน</label>
-    <input type="time" id="customEnd" value="18:00">
-   </div>
-  </div>
- </div>
+<label>วันที่เริ่มกะ</label>
+<input type="date" id="workDate">
 
- <label>วันที่เริ่มกะ</label>
- <input type="date" id="workDate">
+<div class="status" id="holidayInfo">กำลังตรวจสอบวันหยุดเกาหลี...</div>
 
- <div class="status" id="holidayInfo">
-  กำลังตรวจสอบวันหยุดเกาหลี...
- </div>
+<label class="checkrow">
+<input type="checkbox" id="holiday">
+วันนี้เป็นวันหยุดที่มีสิทธิได้รับค่าทำงานวันหยุด
+</label>
 
- <label class="checkrow">
-  <input type="checkbox" id="holiday">
-  วันนี้เป็นวันหยุดที่มีสิทธิได้รับค่าทำงานวันหยุด
- </label>
-
- <div class="row">
-  <button class="action green" id="clockIn">▶ เข้างาน</button>
-  <button class="action red" id="clockOut">■ ออกงาน</button>
- </div>
-
- <div class="status" id="status">ยังไม่ได้เข้างาน</div>
+<div class="row">
+<button class="action green" id="clockIn">▶ เข้างาน</button>
+<button class="action red" id="clockOut">■ ออกงาน</button>
+</div>
+<div class="status" id="status">ยังไม่ได้เข้างาน</div>
 </div>
 
 <div class="card">
- <h2>⚙ ตั้งค่าการทำงาน</h2>
-
- <div class="row">
-  <div>
-   <label>ค่าแรงต่อชั่วโมง (วอน)</label>
-   <input type="number" id="wage" min="0" value="10320">
-  </div>
-  <div>
-   <label>เวลาพักต่อกะ (ชั่วโมง)</label>
-   <input type="number" id="breakHours" min="0" step=".25" value="1">
-  </div>
- </div>
-
- <button class="action blue" id="saveSettings">
-  บันทึกการตั้งค่า
- </button>
+<h2>⚙ ตั้งค่าการทำงาน</h2>
+<div class="row">
+<div><label>ค่าแรงต่อชั่วโมง (วอน)</label><input type="number" id="wage" min="0" value="10320"></div>
+<div><label>เวลาพักต่อกะ (ชั่วโมง)</label><input type="number" id="breakHours" min="0" step=".25" value="1"></div>
+</div>
+<button class="action blue" id="saveSettings">บันทึกการตั้งค่า</button>
 </div>
 
 <div class="card">
- <h2>▤ ประวัติการทำงาน</h2>
-
- <div class="table-wrap">
-  <table>
-   <thead>
-    <tr>
-     <th>วันที่</th>
-     <th>เข้า</th>
-     <th>ออก</th>
-     <th>ชม.สุทธิ</th>
-     <th></th>
-    </tr>
-   </thead>
-   <tbody id="history"></tbody>
-  </table>
- </div>
-
- <p class="muted" id="emptyHistory">
-  ยังไม่มีประวัติการทำงาน
- </p>
-
- <button class="action blue" id="exportCSV">
-  ดาวน์โหลด CSV
- </button>
-
- <button class="action gray" id="backup">
-  สำรองข้อมูล JSON
- </button>
-
- <label>กู้คืนข้อมูล</label>
- <input type="file" id="restoreFile" accept=".json,application/json">
+<h2>▤ ประวัติการทำงาน</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>วันที่</th><th>เข้า</th><th>ออก</th><th>ชม.สุทธิ</th><th></th></tr></thead>
+<tbody id="history"></tbody>
+</table>
 </div>
-
+<p class="muted" id="emptyHistory">ยังไม่มีประวัติการทำงาน</p>
+<button class="action blue" id="exportCSV">ดาวน์โหลด CSV</button>
+<button class="action gray" id="backup">สำรองข้อมูล JSON</button>
+<label>กู้คืนข้อมูล</label>
+<input type="file" id="restoreFile" accept=".json,application/json">
+</div>
 </section>
 
-<!-- ปฏิทิน -->
 <section id="calendar" class="hidden">
-
 <div class="card">
- <h2>▦ ปฏิทินการทำงาน</h2>
-
- <div class="calendar-head">
-  <button id="prevMonth">‹</button>
-  <strong id="monthTitle"></strong>
-  <button id="nextMonth">›</button>
- </div>
-
- <div class="day-grid" id="calendarGrid"></div>
-
- <p class="muted">
-  สีน้ำเงิน = ทำงาน / สีแดง = วันหยุดเกาหลี
- </p>
+<h2>▦ ปฏิทินการทำงาน</h2>
+<div class="calendar-head">
+<button id="prevMonth">‹</button>
+<strong id="monthTitle"></strong>
+<button id="nextMonth">›</button>
 </div>
-
+<div class="day-grid" id="calendarGrid"></div>
+<p class="muted">สีน้ำเงิน = ทำงาน / สีแดง = วันหยุดเกาหลี</p>
+</div>
 <div class="card">
- <h3>รายละเอียดวันที่เลือก</h3>
- <div id="dayDetails" class="muted">
-  เลือกวันที่เพื่อดูรายละเอียด
- </div>
+<h3>รายละเอียดวันที่เลือก</h3>
+<div id="dayDetails" class="muted">เลือกวันที่เพื่อดูรายละเอียด</div>
 </div>
-
 </section>
 
-<!-- เงินเดือน -->
 <section id="salary" class="hidden">
-
 <div class="card">
- <h2>₩ สรุปเงินเดือน</h2>
-
- <label>เลือกเดือน</label>
- <input type="month" id="salaryMonth">
-
- <div class="stats" style="margin-top:14px">
-  <div class="stat">
-   วันทำงาน
-   <strong id="totalDays">0 วัน</strong>
-  </div>
-  <div class="stat">
-   ชั่วโมงสุทธิ
-   <strong id="totalHours">0 ชม.</strong>
-  </div>
-  <div class="stat">
-   รายได้รวม
-   <strong id="gross">₩0</strong>
-  </div>
-  <div class="stat">
-   เงินรับสุทธิ
-   <strong id="net">₩0</strong>
-  </div>
- </div>
+<h2>₩ สรุปเงินเดือน</h2>
+<label>เลือกเดือน</label>
+<input type="month" id="salaryMonth">
+<div class="stats" style="margin-top:14px">
+<div class="stat">วันทำงาน<strong id="totalDays">0 วัน</strong></div>
+<div class="stat">ชั่วโมงสุทธิ<strong id="totalHours">0 ชม.</strong></div>
+<div class="stat">รายได้รวม<strong id="gross">₩0</strong></div>
+<div class="stat">เงินรับสุทธิ<strong id="net">₩0</strong></div>
+</div>
 </div>
 
 <div class="card">
- <h2>보험료 — ระบบหักประกัน</h2>
- <p class="muted">
-  อัตราตั้งต้นเพื่อประมาณการ ปรับตามสิทธิและยอดจริงในสลิปเงินเดือน
- </p>
-
- <label class="checkrow">
-  <input type="checkbox" id="usePension" checked>
-  국민연금 — ประกันบำนาญ 4.75%
- </label>
-
- <label class="checkrow">
-  <input type="checkbox" id="useHealth" checked>
-  건강보험 — ประกันสุขภาพ 3.595%
- </label>
-
- <label class="checkrow">
-  <input type="checkbox" id="useCare" checked>
-  장기요양보험 — ประกันดูแลระยะยาว 0.4724%
- </label>
-
- <label class="checkrow">
-  <input type="checkbox" id="useEmployment" checked>
-  고용보험 — ประกันการจ้างงาน 0.9%
- </label>
-
- <div class="moneyrow">
-  <span>ประกันบำนาญ</span>
-  <strong id="pensionAmount">₩0</strong>
- </div>
-
- <div class="moneyrow">
-  <span>ประกันสุขภาพ</span>
-  <strong id="healthAmount">₩0</strong>
- </div>
-
- <div class="moneyrow">
-  <span>ประกันดูแลระยะยาว</span>
-  <strong id="careAmount">₩0</strong>
- </div>
-
- <div class="moneyrow">
-  <span>ประกันการจ้างงาน</span>
-  <strong id="employmentAmount">₩0</strong>
- </div>
-
- <div class="moneyrow total">
-  <span>รวมประกัน</span>
-  <strong id="insuranceTotal">₩0</strong>
- </div>
+<h2>보험료 — ระบบหักประกัน</h2>
+<p class="muted">อัตราตั้งต้นเพื่อประมาณการ ปรับตามสิทธิและยอดจริงในสลิปเงินเดือน</p>
+<label class="checkrow"><input type="checkbox" id="usePension" checked> 국민연금 — ประกันบำนาญ 4.75%</label>
+<label class="checkrow"><input type="checkbox" id="useHealth" checked> 건강보험 — ประกันสุขภาพ 3.595%</label>
+<label class="checkrow"><input type="checkbox" id="useCare" checked> 장기요양보험 — ประกันดูแลระยะยาว 0.4724%</label>
+<label class="checkrow"><input type="checkbox" id="useEmployment" checked> 고용보험 — ประกันการจ้างงาน 0.9%</label>
+<div class="moneyrow"><span>ประกันบำนาญ</span><strong id="pensionAmount">₩0</strong></div>
+<div class="moneyrow"><span>ประกันสุขภาพ</span><strong id="healthAmount">₩0</strong></div>
+<div class="moneyrow"><span>ประกันดูแลระยะยาว</span><strong id="careAmount">₩0</strong></div>
+<div class="moneyrow"><span>ประกันการจ้างงาน</span><strong id="employmentAmount">₩0</strong></div>
+<div class="moneyrow total"><span>รวมประกัน</span><strong id="insuranceTotal">₩0</strong></div>
 </div>
 
 <div class="card">
- <h2>세금 — ระบบภาษี</h2>
-
- <label>ภาษีเงินได้รายเดือน (소득세)</label>
- <input type="number" id="incomeTax" min="0" value="0">
-
- <p class="muted">
-  กรอกยอดภาษีเงินได้จากตาราง 근로소득 간이세액표
-  ตามเงินเดือนและจำนวนผู้พึ่งพิง
- </p>
-
- <div class="moneyrow">
-  <span>ภาษีเงินได้</span>
-  <strong id="taxAmount">₩0</strong>
- </div>
-
- <div class="moneyrow">
-  <span>ภาษีท้องถิ่น 10%</span>
-  <strong id="localTaxAmount">₩0</strong>
- </div>
-
- <div class="moneyrow total">
-  <span>รวมภาษี</span>
-  <strong id="taxTotal">₩0</strong>
- </div>
+<h2>세금 — ระบบภาษี</h2>
+<label>ภาษีเงินได้รายเดือน (소득세)</label>
+<input type="number" id="incomeTax" min="0" value="0">
+<p class="muted">กรอกยอดภาษีเงินได้จากตาราง 근로소득 간이세액표 ตามเงินเดือนและจำนวนผู้พึ่งพิง</p>
+<div class="moneyrow"><span>ภาษีเงินได้</span><strong id="taxAmount">₩0</strong></div>
+<div class="moneyrow"><span>ภาษีท้องถิ่น 10%</span><strong id="localTaxAmount">₩0</strong></div>
+<div class="moneyrow total"><span>รวมภาษี</span><strong id="taxTotal">₩0</strong></div>
 </div>
 
 <div class="card">
- <h2>▤ รายละเอียดเงินเดือนสุทธิ</h2>
-
- <div class="moneyrow">
-  <span>รายได้รวม</span>
-  <strong id="detailGross">₩0</strong>
- </div>
-
- <div class="moneyrow">
-  <span>หักประกันทั้งหมด</span>
-  <strong id="detailInsurance">₩0</strong>
- </div>
-
- <div class="moneyrow">
-  <span>หักภาษีทั้งหมด</span>
-  <strong id="detailTax">₩0</strong>
- </div>
-
- <div class="moneyrow total">
-  <span>เงินรับสุทธิประมาณการ</span>
-  <strong id="detailNet">₩0</strong>
- </div>
-
- <p class="muted">
-  การคำนวณเป็นเพียงประมาณการ ไม่ใช่ใบคำนวณเงินเดือนอย่างเป็นทางการ
- </p>
+<h2>▤ รายละเอียดเงินเดือนสุทธิ</h2>
+<div class="moneyrow"><span>รายได้รวม</span><strong id="detailGross">₩0</strong></div>
+<div class="moneyrow"><span>หักประกันทั้งหมด</span><strong id="detailInsurance">₩0</strong></div>
+<div class="moneyrow"><span>หักภาษีทั้งหมด</span><strong id="detailTax">₩0</strong></div>
+<div class="moneyrow total"><span>เงินรับสุทธิประมาณการ</span><strong id="detailNet">₩0</strong></div>
+<p class="muted">การคำนวณเป็นเพียงประมาณการ ไม่ใช่ใบคำนวณเงินเดือนอย่างเป็นทางการ</p>
 </div>
-
 </section>
 </main>
 
 <script>
 "use strict";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
+const KEY="myWorkTimeDataV4";
 
-const KEY = "myWorkTimeDataV4";
-
-let data = {
- records:[],
- settings:{
-  wage:10320,
-  breakHours:1
- }
-};
+let data={records:[],settings:{wage:10320,breakHours:1}};
 
 try{
- const saved = JSON.parse(localStorage.getItem(KEY));
+ const saved=JSON.parse(localStorage.getItem(KEY));
  if(saved){
-  data = {...data,...saved};
-  data.settings = {...data.settings,...saved.settings};
+  data={...data,...saved};
+  data.settings={...data.settings,...(saved.settings||{})};
  }
 }catch(e){}
 
-if(!Array.isArray(data.records)) data.records=[];
+if(!Array.isArray(data.records))data.records=[];
 
-let currentMonth = new Date();
-let koreanHolidays = {};
-let holidayLoading = {};
+let currentMonth=new Date();
+let koreanHolidays={};
+
+/* วันหยุดเกาหลีจากปฏิทินทางการ */
+const officialKoreanHolidays={
+"2026":{
+"2026-01-01":"신정 — วันขึ้นปีใหม่",
+"2026-02-16":"설날 연휴 — วันตรุษเกาหลี",
+"2026-02-17":"설날 — วันตรุษเกาหลี",
+"2026-02-18":"설날 연휴 — วันตรุษเกาหลี",
+"2026-03-01":"삼일절 — วันรำลึกเอกราช",
+"2026-03-02":"대체공휴일 — วันหยุดชดเชย",
+"2026-05-01":"노동절 — วันแรงงาน",
+"2026-05-05":"어린이날 — วันเด็ก",
+"2026-05-24":"부처님오신날 — วันประสูติพระพุทธเจ้า",
+"2026-05-25":"대체공휴일 — วันหยุดชดเชย",
+"2026-06-06":"현충일 — วันรำลึกผู้เสียสละ",
+"2026-07-17":"제헌절 — วันรัฐธรรมนูญ",
+"2026-08-15":"광복절 — วันปลดปล่อยเกาหลี",
+"2026-08-17":"대체공휴일 — วันหยุดชดเชย",
+"2026-09-24":"추석 연휴 — วันชูซอก",
+"2026-09-25":"추석 — วันชูซอก",
+"2026-09-26":"추석 연휴 — วันชูซอก",
+"2026-09-28":"대체공휴일 — วันหยุดชดเชย",
+"2026-10-03":"개천절 — วันสถาปนาประเทศ",
+"2026-10-05":"대체공휴일 — วันหยุดชดเชย",
+"2026-10-09":"한글날 — วันอักษรเกาหลี",
+"2026-12-25":"성탄절 — วันคริสต์มาส"
+},
+"2027":{
+"2027-01-01":"신정 — วันขึ้นปีใหม่",
+"2027-02-06":"설날 연휴 — วันตรุษเกาหลี",
+"2027-02-07":"설날 — วันตรุษเกาหลี",
+"2027-02-08":"설날 연휴 — วันตรุษเกาหลี",
+"2027-02-09":"대체공휴일 — วันหยุดชดเชย",
+"2027-03-01":"삼일절 — วันรำลึกเอกราช",
+"2027-05-01":"노동절 — วันแรงงาน",
+"2027-05-03":"대체공휴일 — วันหยุดชดเชย",
+"2027-05-05":"어린이날 — วันเด็ก",
+"2027-05-13":"부처님오신날 — วันประสูติพระพุทธเจ้า",
+"2027-06-06":"현충일 — วันรำลึกผู้เสียสละ",
+"2027-07-17":"제헌절 — วันรัฐธรรมนูญ",
+"2027-07-19":"대체공휴일 — วันหยุดชดเชย",
+"2027-08-15":"광복절 — วันปลดปล่อยเกาหลี",
+"2027-08-16":"대체공휴일 — วันหยุดชดเชย",
+"2027-09-14":"추석 연휴 — วันชูซอก",
+"2027-09-15":"추석 — วันชูซอก",
+"2027-09-16":"추석 연휴 — วันชูซอก",
+"2027-10-03":"개천절 — วันสถาปนาประเทศ",
+"2027-10-04":"대체공휴일 — วันหยุดชดเชย",
+"2027-10-09":"한글날 — วันอักษรเกาหลี",
+"2027-10-11":"대체공휴일 — วันหยุดชดเชย",
+"2027-12-25":"성탄절 — วันคริสต์มาส",
+"2027-12-27":"대체공휴일 — วันหยุดชดเชย"
+}
+};
 
 function save(){
  localStorage.setItem(KEY,JSON.stringify(data));
 }
-
 function money(n){
  return "₩"+Math.round(n||0).toLocaleString("ko-KR");
 }
-
 function minutes(t){
- const [h,m] = t.split(":").map(Number);
+ const [h,m]=t.split(":").map(Number);
  return h*60+m;
 }
-
 function hours(n){
  return (n/60).toFixed(2);
 }
-
 function localDate(date=new Date()){
  const y=date.getFullYear();
  const m=String(date.getMonth()+1).padStart(2,"0");
  const d=String(date.getDate()).padStart(2,"0");
  return `${y}-${m}-${d}`;
 }
-
 function getShift(){
  if($("shift").value==="custom"){
-  return [
-   $("customStart").value,
-   $("customEnd").value
-  ];
+  return [$("customStart").value,$("customEnd").value];
  }
  return $("shift").value.split("|");
 }
-
 function getWorkMinutes(start,end,breakHours){
  let s=minutes(start);
  let e=minutes(end);
-
  if(e<=s)e+=1440;
-
- return Math.max(
-  0,
-  e-s-Math.round(Number(breakHours||0)*60)
- );
+ return Math.max(0,e-s-Math.round(Number(breakHours||0)*60));
 }
 
-/* ==================================
-   SOUTH KOREA PUBLIC HOLIDAY API
-================================== */
-
+/* วันหยุดและ API เสริม */
 async function loadKoreanHolidays(year){
+ const y=String(year);
+ if(koreanHolidays[y])return;
 
- if(koreanHolidays[year])return;
+ koreanHolidays[y]={};
 
- if(holidayLoading[year])return holidayLoading[year];
+ if(officialKoreanHolidays[y]){
+  Object.entries(officialKoreanHolidays[y]).forEach(([date,name])=>{
+   koreanHolidays[y][date]={name,english:name};
+  });
+ }
 
- holidayLoading[year]=(async()=>{
-  const cacheKey="kr_holidays_"+year;
-
+ /* ปีอื่นใช้ API เป็นข้อมูลเสริม */
+ if(!officialKoreanHolidays[y]){
   try{
-   const cached=localStorage.getItem(cacheKey);
-   if(cached){
-    koreanHolidays[year]=JSON.parse(cached);
+   const response=await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/KR`);
+   if(response.ok){
+    const holidays=await response.json();
+    holidays.forEach(h=>{
+     koreanHolidays[y][h.date]={
+      name:h.localName||h.name,
+      english:h.name
+     };
+    });
    }
-  }catch(e){}
-
-  try{
-   const response=await fetch(
-    `https://date.nager.at/api/v3/PublicHolidays/${year}/KR`
-   );
-
-   if(!response.ok)throw new Error("API error");
-
-   const holidays=await response.json();
-
-   const result={};
-
-   holidays.forEach(h=>{
-    result[h.date]={
-     name:h.localName||h.name,
-     english:h.name
-    };
-   });
-
-   koreanHolidays[year]=result;
-
-   localStorage.setItem(
-    cacheKey,
-    JSON.stringify(result)
-   );
-
-  }catch(error){
-   console.log("ไม่สามารถโหลดวันหยุดปี "+year,error);
+  }catch(e){
+   console.log("ไม่สามารถโหลด API วันหยุดได้");
   }
+ }
 
-  delete holidayLoading[year];
-  renderCalendar();
-  updateHolidayCheckbox();
-
- })();
-
- return holidayLoading[year];
+ renderCalendar();
+ updateHolidayCheckbox();
 }
-
 function isKoreanHoliday(date){
- const year=date.slice(0,4);
- return !!koreanHolidays[year]?.[date];
+ return !!koreanHolidays[date.slice(0,4)]?.[date];
 }
-
 function getKoreanHolidayName(date){
- const year=date.slice(0,4);
- return koreanHolidays[year]?.[date]?.name||"";
+ return koreanHolidays[date.slice(0,4)]?.[date]?.name||"";
 }
-
 async function initKoreanCalendar(){
  const year=new Date().getFullYear();
-
  await Promise.all([
   loadKoreanHolidays(year-1),
   loadKoreanHolidays(year),
   loadKoreanHolidays(year+1)
  ]);
-
  renderCalendar();
  updateHolidayCheckbox();
 }
-
 function updateHolidayCheckbox(){
  const date=$("workDate").value;
  if(!date)return;
-
  const holiday=isKoreanHoliday(date);
  const name=getKoreanHolidayName(date);
-
  $("holiday").checked=holiday;
-
- $("holidayInfo").textContent=
- holiday
- ? "🔴 วันหยุดเกาหลี: "+name
- : "ไม่พบวันหยุดราชการในวันที่เลือก";
+ $("holidayInfo").textContent=holiday
+  ?"🔴 วันหยุดเกาหลี: "+name
+  :"ไม่พบวันหยุดราชการในวันที่เลือก";
 }
 
-/* ==================================
-   ATTENDANCE
-================================== */
-
+/* ลงเวลา */
 $("shift").addEventListener("change",()=>{
- $("customTime").classList.toggle(
-  "hidden",
-  $("shift").value!=="custom"
- );
+ $("customTime").classList.toggle("hidden",$("shift").value!=="custom");
 });
-
-$("workDate").addEventListener("change",()=>{
- updateHolidayCheckbox();
-});
+$("workDate").addEventListener("change",updateHolidayCheckbox);
 
 $("saveSettings").onclick=()=>{
  data.settings.wage=Number($("wage").value)||0;
  data.settings.breakHours=Number($("breakHours").value)||0;
-
  save();
  calculateSalary();
-
  alert("บันทึกการตั้งค่าแล้ว");
 };
 
 $("clockIn").onclick=()=>{
  const date=$("workDate").value;
-
  if(!date)return alert("กรุณาเลือกวันที่");
-
- if(data.records.some(r=>r.date===date)){
-  return alert("วันที่นี้มีข้อมูลแล้ว");
- }
+ if(data.records.some(r=>r.date===date))return alert("วันที่นี้มีข้อมูลแล้ว");
 
  const [start,end]=getShift();
-
  if(!start||!end)return alert("กรุณากำหนดเวลา");
-
  if(start===end)return alert("เวลาเข้าและออกต้องไม่ตรงกัน");
 
  const holiday=isKoreanHoliday(date)||$("holiday").checked;
-
  data.records.push({
-  date,
-  start,
-  end,
-  holiday,
+  date,start,end,holiday,
   holidayName:getKoreanHolidayName(date),
   breakHours:Number($("breakHours").value)||0,
   completed:false
  });
-
  save();
-
- $("status").textContent=
- "บันทึกเวลาเข้างาน "+start+" แล้ว";
-
+ $("status").textContent="บันทึกเวลาเข้างาน "+start+" แล้ว";
  renderHistory();
  renderCalendar();
  calculateSalary();
@@ -648,70 +400,38 @@ $("clockIn").onclick=()=>{
 
 $("clockOut").onclick=()=>{
  const date=$("workDate").value;
-
  const r=data.records.find(x=>x.date===date);
-
  if(!r)return alert("ไม่พบข้อมูลเข้างานของวันนี้");
-
  if(r.completed)return alert("บันทึกเวลาออกงานแล้ว");
-
  r.completed=true;
-
  save();
-
- $("status").textContent=
- "บันทึกเวลาออกงาน "+r.end+" แล้ว";
-
+ $("status").textContent="บันทึกเวลาออกงาน "+r.end+" แล้ว";
  renderHistory();
  renderCalendar();
  calculateSalary();
 };
 
-/* ==================================
-   HISTORY
-================================== */
-
+/* ประวัติ */
 function renderHistory(){
-
  const body=$("history");
  body.innerHTML="";
-
- [...data.records]
- .sort((a,b)=>b.date.localeCompare(a.date))
- .forEach(r=>{
-
+ [...data.records].sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{
   const tr=document.createElement("tr");
-
-  const h=getWorkMinutes(
-   r.start,r.end,r.breakHours
-  );
-
+  const h=getWorkMinutes(r.start,r.end,r.breakHours);
   tr.innerHTML=`
-   <td>${r.date}</td>
-   <td>${r.start}</td>
-   <td>${r.end}</td>
+   <td>${escapeHTML(r.date)}</td>
+   <td>${escapeHTML(r.start)}</td>
+   <td>${escapeHTML(r.end)}</td>
    <td>${hours(h)}</td>
-   <td>
-    <button class="small-btn danger"
-    data-date="${r.date}">ลบ</button>
-   </td>
+   <td><button class="small-btn danger" data-date="${escapeHTML(r.date)}">ลบ</button></td>
   `;
-
   body.appendChild(tr);
  });
-
- $("emptyHistory").classList.toggle(
-  "hidden",
-  data.records.length>0
- );
-
+ $("emptyHistory").classList.toggle("hidden",data.records.length>0);
  body.querySelectorAll("button").forEach(b=>{
   b.onclick=()=>{
    if(confirm("ต้องการลบข้อมูลวันนี้หรือไม่?")){
-    data.records=data.records.filter(
-     r=>r.date!==b.dataset.date
-    );
-
+    data.records=data.records.filter(r=>r.date!==b.dataset.date);
     save();
     renderHistory();
     renderCalendar();
@@ -721,329 +441,170 @@ function renderHistory(){
  });
 }
 
-/* ==================================
-   CALENDAR
-================================== */
-
+/* ปฏิทิน */
 function renderCalendar(){
-
  const y=currentMonth.getFullYear();
  const m=currentMonth.getMonth();
-
- $("monthTitle").textContent=
- new Intl.DateTimeFormat("th-TH",{
-  month:"long",
-  year:"numeric"
- }).format(currentMonth);
-
+ $("monthTitle").textContent=new Intl.DateTimeFormat("th-TH",{month:"long",year:"numeric"}).format(currentMonth);
  const grid=$("calendarGrid");
  grid.innerHTML="";
-
  ["อา","จ","อ","พ","พฤ","ศ","ส"].forEach(d=>{
   const el=document.createElement("div");
   el.textContent=d;
   el.style.fontWeight="bold";
   grid.appendChild(el);
  });
-
  const first=new Date(y,m,1).getDay();
  const days=new Date(y,m+1,0).getDate();
-
- for(let i=0;i<first;i++){
-  grid.appendChild(document.createElement("div"));
- }
+ for(let i=0;i<first;i++)grid.appendChild(document.createElement("div"));
 
  for(let d=1;d<=days;d++){
-
-  const date=
-   `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-
+  const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   const r=data.records.find(x=>x.date===date);
   const holiday=isKoreanHoliday(date);
-
   const b=document.createElement("button");
-
   b.className="day";
-
   if(r)b.classList.add("work");
   if(holiday)b.classList.add("holiday");
   if(date===localDate())b.classList.add("today");
-
   b.textContent=d;
   b.title=getKoreanHolidayName(date);
-
   b.onclick=()=>showDay(date);
-
   grid.appendChild(b);
  }
-
 }
 
 function showDay(date){
-
  const r=data.records.find(x=>x.date===date);
-
  const holidayName=getKoreanHolidayName(date);
-
- const holidayText=holidayName
-  ? "🔴 วันหยุด: "+holidayName
-  : "ไม่พบวันหยุดราชการ";
-
- $("dayDetails").textContent="";
-
  const lines=[
   date,
-  holidayText,
+  holidayName?"🔴 วันหยุด: "+holidayName:"ไม่พบวันหยุดราชการ",
   "เข้างาน: "+(r?r.start:"-"),
   "ออกงาน: "+(r?r.end:"-"),
   "เวลาพัก: "+(r?r.breakHours:"-")+" ชั่วโมง",
-  "เวลาทำงานสุทธิ: "+
-   (r?hours(getWorkMinutes(r.start,r.end,r.breakHours)):"0")+
-   " ชั่วโมง",
-  "สถานะ: "+
-   (r?(r.completed?"บันทึกครบแล้ว":"ยังไม่บันทึกออกงาน"):"ไม่มีข้อมูล"),
+  "เวลาทำงานสุทธิ: "+(r?hours(getWorkMinutes(r.start,r.end,r.breakHours)):"0")+" ชั่วโมง",
+  "สถานะ: "+(r?(r.completed?"บันทึกครบแล้ว":"ยังไม่บันทึกออกงาน"):"ไม่มีข้อมูล"),
   "บันทึกวันหยุด: "+(r&&r.holiday?"ใช่":"ไม่ใช่")
  ];
-
- $("dayDetails").innerHTML=lines
-  .map(x=>`<div>${escapeHTML(x)}</div>`)
-  .join("");
+ $("dayDetails").innerHTML=lines.map(x=>`<div>${escapeHTML(x)}</div>`).join("");
 }
-
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
-
 $("prevMonth").onclick=()=>{
  currentMonth.setMonth(currentMonth.getMonth()-1);
  renderCalendar();
-
  loadKoreanHolidays(currentMonth.getFullYear());
 };
-
 $("nextMonth").onclick=()=>{
  currentMonth.setMonth(currentMonth.getMonth()+1);
  renderCalendar();
-
  loadKoreanHolidays(currentMonth.getFullYear());
 };
 
-/* ==================================
-   SALARY CALCULATION
-================================== */
-
+/* เงินเดือน */
 function calculateSalary(){
-
  const month=$("salaryMonth").value;
-
- const records=data.records.filter(r=>
-  r.date.startsWith(month)&&r.completed
- );
-
+ const records=data.records.filter(r=>r.date.startsWith(month)&&r.completed);
  const wage=Number($("wage").value)||0;
-
- let totalMinutes=0;
- let gross=0;
+ let totalMinutes=0,gross=0;
 
  records.forEach(r=>{
-
-  const mins=getWorkMinutes(
-   r.start,r.end,r.breakHours
-  );
-
+  const mins=getWorkMinutes(r.start,r.end,r.breakHours);
   totalMinutes+=mins;
-
   const normal=Math.min(mins,480);
   const overtime=Math.max(0,mins-480);
-
-  let pay=
-   (normal/60*wage)+
-   (overtime/60*wage*1.5);
-
-  if(r.holiday){
-   pay+=(mins/60*wage*.5);
-  }
-
+  let pay=(normal/60*wage)+(overtime/60*wage*1.5);
+  if(r.holiday)pay+=(mins/60*wage*.5);
   gross+=pay;
  });
 
- const pension=$("usePension").checked
-  ?gross*.0475:0;
-
- const health=$("useHealth").checked
-  ?gross*.03595:0;
-
- const care=$("useCare").checked
-  ?gross*.004724:0;
-
- const employment=$("useEmployment").checked
-  ?gross*.009:0;
-
- const insurance=
-  pension+health+care+employment;
-
+ const pension=$("usePension").checked?gross*.0475:0;
+ const health=$("useHealth").checked?gross*.03595:0;
+ const care=$("useCare").checked?gross*.004724:0;
+ const employment=$("useEmployment").checked?gross*.009:0;
+ const insurance=pension+health+care+employment;
  const tax=Number($("incomeTax").value)||0;
  const localTax=tax*.1;
  const taxTotal=tax+localTax;
-
  const net=gross-insurance-taxTotal;
 
  $("totalDays").textContent=records.length+" วัน";
  $("totalHours").textContent=hours(totalMinutes)+" ชม.";
-
  $("gross").textContent=money(gross);
  $("net").textContent=money(net);
-
  $("pensionAmount").textContent=money(pension);
  $("healthAmount").textContent=money(health);
  $("careAmount").textContent=money(care);
  $("employmentAmount").textContent=money(employment);
-
  $("insuranceTotal").textContent=money(insurance);
-
  $("taxAmount").textContent=money(tax);
  $("localTaxAmount").textContent=money(localTax);
  $("taxTotal").textContent=money(taxTotal);
-
  $("detailGross").textContent=money(gross);
  $("detailInsurance").textContent=money(insurance);
  $("detailTax").textContent=money(taxTotal);
  $("detailNet").textContent=money(net);
 }
-
 $("salaryMonth").onchange=calculateSalary;
-
-[
- "usePension",
- "useHealth",
- "useCare",
- "useEmployment",
- "incomeTax"
-].forEach(id=>{
+["usePension","useHealth","useCare","useEmployment","incomeTax"].forEach(id=>{
  $(id).addEventListener("change",calculateSalary);
  $(id).addEventListener("input",calculateSalary);
 });
 
-/* ==================================
-   EXPORT CSV
-================================== */
-
+/* CSV */
 $("exportCSV").onclick=()=>{
-
- const rows=[
-  ["วันที่","เข้างาน","ออกงาน","ชั่วโมงสุทธิ","วันหยุด","ชื่อวันหยุด"]
- ];
-
+ const rows=[["วันที่","เข้างาน","ออกงาน","ชั่วโมงสุทธิ","วันหยุด","ชื่อวันหยุด"]];
  data.records.forEach(r=>{
-  rows.push([
-   r.date,
-   r.start,
-   r.end,
-   hours(getWorkMinutes(r.start,r.end,r.breakHours)),
-   r.holiday?"ใช่":"ไม่ใช่",
-   r.holidayName||""
-  ]);
+  rows.push([r.date,r.start,r.end,hours(getWorkMinutes(r.start,r.end,r.breakHours)),r.holiday?"ใช่":"ไม่ใช่",r.holidayName||""]);
  });
-
- const csv="\uFEFF"+
- rows.map(row=>row.map(value=>
-  '"'+String(value).replace(/"/g,'""')+'"'
- ).join(",")).join("\n");
-
- downloadFile(
-  csv,
-  "work-time.csv",
-  "text/csv;charset=utf-8"
- );
+ const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ downloadFile(csv,"work-time.csv","text/csv;charset=utf-8");
 };
 
-/* ==================================
-   BACKUP / RESTORE
-================================== */
-
+/* สำรองและกู้คืน */
 $("backup").onclick=()=>{
- downloadFile(
-  JSON.stringify(data,null,2),
-  "work-time-backup.json",
-  "application/json"
- );
+ downloadFile(JSON.stringify(data,null,2),"work-time-backup.json","application/json");
 };
-
 $("restoreFile").onchange=async e=>{
-
  const file=e.target.files[0];
  if(!file)return;
-
  try{
   const restored=JSON.parse(await file.text());
-
-  if(!Array.isArray(restored.records)){
-   throw new Error("Invalid data");
-  }
-
-  if(!confirm(
-   "ข้อมูลปัจจุบันจะถูกแทนที่ ต้องการดำเนินการหรือไม่?"
-  ))return;
-
+  if(!Array.isArray(restored.records))throw new Error("Invalid data");
+  if(!confirm("ข้อมูลปัจจุบันจะถูกแทนที่ ต้องการดำเนินการหรือไม่?"))return;
   data=restored;
-  data.settings=data.settings||{
-   wage:10320,
-   breakHours:1
-  };
-
+  data.settings=data.settings||{wage:10320,breakHours:1};
   save();
   init();
-
   alert("กู้คืนข้อมูลสำเร็จ");
-
  }catch(err){
   alert("ไฟล์ไม่ถูกต้อง");
  }
-
  e.target.value="";
 };
-
 function downloadFile(content,name,type){
-
  const blob=new Blob([content],{type});
  const url=URL.createObjectURL(blob);
-
  const a=document.createElement("a");
  a.href=url;
  a.download=name;
  a.click();
-
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-/* ==================================
-   NAVIGATION
-================================== */
-
+/* เมนู */
 document.querySelectorAll("nav button").forEach(btn=>{
-
  btn.onclick=()=>{
-
-  document.querySelectorAll("nav button")
-   .forEach(b=>b.classList.remove("active"));
-
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
-
   ["attendance","calendar","salary"].forEach(id=>{
-   $(id).classList.toggle(
-    "hidden",
-    id!==btn.dataset.tab
-   );
+   $(id).classList.toggle("hidden",id!==btn.dataset.tab);
   });
-
   if(btn.dataset.tab==="salary")calculateSalary();
-
   if(btn.dataset.tab==="calendar"){
    renderCalendar();
    loadKoreanHolidays(currentMonth.getFullYear());
@@ -1051,29 +612,19 @@ document.querySelectorAll("nav button").forEach(btn=>{
  };
 });
 
-/* ==================================
-   INITIALIZE
-================================== */
-
+/* เริ่มต้น */
 function init(){
-
  $("workDate").value=localDate();
-
  $("salaryMonth").value=localDate().slice(0,7);
-
  $("wage").value=data.settings.wage;
  $("breakHours").value=data.settings.breakHours;
-
  renderHistory();
  renderCalendar();
  calculateSalary();
-
  updateHolidayCheckbox();
  initKoreanCalendar();
 }
-
 init();
-
 </script>
 </body>
 </html>
